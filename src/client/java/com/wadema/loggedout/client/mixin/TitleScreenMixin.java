@@ -147,8 +147,7 @@ public class TitleScreenMixin {
 
             minecraft.getSoundManager().play(
                     SimpleSoundInstance.forUI(
-                            SoundEvents.UI_BUTTON_CLICK,
-                            1.0F
+                            SoundEvents.UI_BUTTON_CLICK
                     )
             );
         }
@@ -174,11 +173,7 @@ public class TitleScreenMixin {
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void renderText(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta,
-            CallbackInfo ci
+            GuiGraphicsExtractor graphics, CallbackInfo ci
     ) {
         if (config.hideInfoBox) {
             return;
@@ -224,8 +219,8 @@ public class TitleScreenMixin {
         int padding = 3;
 
         // Check if the mouse is hovering over the panel
-        float scaledMouseX = mouseX / config.scale;
-        float scaledMouseY = mouseY / config.scale;
+        float scaledMouseX = graphics.mouseX() / config.scale;
+        float scaledMouseY = graphics.mouseY() / config.scale;
 
         boolean isHovered = hasLocationData
                 && scaledMouseX >= x - padding
